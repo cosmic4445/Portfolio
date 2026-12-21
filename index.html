@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f1">
+<title>Cuber — Portfolio</title>
+<style>
+body.intro-active{overflow:hidden;background:#eeede8}
+.intro-active .site{visibility:hidden}
+.intro-screen{position:fixed;inset:0;z-index:100;background:#eeede8;display:grid;place-items:center}
+.intro-screen[hidden]{display:none}
+.intro-screen video{width:100%;height:100%;object-fit:contain}
+</style>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.intro-screen{display:none!important}.intro-active .site{visibility:visible}body.intro-active{overflow:auto}</style></noscript>
+</head>
+<body class="intro-active">
+<div class="intro-screen" id="introScreen" role="dialog" aria-modal="true" aria-label="Portfolio intro">
+  <video id="introVideo" src="assets/intro.mp4" autoplay muted playsinline preload="auto"></video>
+  <button class="start-intro" id="startIntro" hidden>Play intro</button>
+</div>
+<div class="site" id="site">
+<header class="topbar">
+ <div class="bar-inner">
+  <a class="brand" href="#home" aria-label="Home"><span class="prompt">&gt;</span><span data-text="name">Cuber</span><i class="cursor" aria-hidden="true"></i></a>
+  <nav aria-label="Main navigation">
+   <a href="#work">Work</a><a href="#team">Team</a><a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+<main class="container">
+ <section class="hero" id="home">
+  
+  <div class="hero-main">
+   <img class="avatar" id="profileImage" src="assets/profile.svg" alt="Cuber’s profile picture">
+   <div class="hero-copy">
+    <h1><span data-text="greeting">Hey, I’m</span> <span class="hero-name" data-text="name">Cuber</span><span class="period">.</span></h1>
+    <p data-text="introduction">I’m part of Synthoryx Studios. Welcome to my corner of the internet, where I share the things I build.</p>
+   </div>
+  </div>
+  
+ </section>
+ <section class="section" id="work">
+  <div class="section-heading"><div><h2>My work</h2></div>
+   <a class="text-link" id="githubLink" href="https://github.com/cosmic4445" target="_blank" rel="noopener noreferrer">GitHub profile <span>↗</span></a>
+  </div>
+  <div class="repo-grid" id="repos" aria-live="polite"><div class="repo-message">Loading projects from GitHub…</div></div>
+  <button class="more-button" id="moreRepos" hidden>Show more projects ↓</button>
+ </section>
+ <section class="section" id="team">
+  <div class="section-heading"><div><h2>My team</h2></div></div>
+  <article class="team-card">
+   <div class="team-copy"><h3 data-text="teamName">Synthoryx Studios</h3><p data-text="teamDescription">I’m a member of Synthoryx Studios, a team I’m proud to be part of.</p></div>
+  </article>
+ </section>
+ <section class="section contact" id="contact">
+  <div class="section-heading"><div><h2>Contact me</h2></div></div>
+  <div class="contact-grid">
+   <a class="contact-card" id="emailLink" href="mailto:cuberalted@gmail.com"><span class="contact-icon" aria-hidden="true">@</span><span><strong>Email</strong><small data-text="email">cuberalted@gmail.com</small></span><span class="contact-arrow">↗</span></a>
+   <button class="contact-card" id="copyDiscord"><span class="contact-icon" aria-hidden="true">#</span><span><strong>Discord</strong><small data-text="discord">thefinalbacon</small></span><span class="contact-arrow" id="copyLabel">Copy</span></button>
+  </div>
+  <p id="copyStatus" class="copy-status" role="status"></p>
+ </section>
+</main>
+<footer class="footer"><div class="bar-inner footer-inner">
+ <a class="brand footer-brand" href="#home"><span class="prompt">&gt;</span><span data-text="name">Cuber</span><i class="cursor" aria-hidden="true"></i></a>
+ <span class="copyright">© <span id="year"></span> <span data-text="name">Cuber</span></span>
+</div></footer>
+</div>
+<dialog id="editor" class="editor">
+ <div class="editor-head"><div><div class="kicker">SITE SETTINGS</div><h2>Customize</h2></div><button class="close" id="closeEditor" aria-label="Close customization">×</button></div>
+ <p>Changes are saved in this browser. Export your content to publish them.</p>
+ <form id="editForm"></form>
+ <div class="editor-actions"><button id="saveConfig" class="solid">Save changes</button><button id="exportConfig">Export content ↓</button><button id="resetConfig">Reset</button></div>
+ <p id="editorStatus" role="status"></p>
+</dialog>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
